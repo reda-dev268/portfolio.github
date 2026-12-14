@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Reda</title>
+<meta name="description" content="Portfolio d'un étudiant en développement informatique.">
+<style>
+  :root{
+    --bg:#f4f1ee; --ink:#141414; --muted:#6b6b6b; --red:#ff1f1f; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+      padding:18px 5vw;z-index:10;mix-blend-mode:difference;color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  nav .links{display:flex;gap:24px}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 5vw;position:relative}
+  .hero small{color:var(--muted);letter-spacing:.15em;text-transform:uppercase;font-size:12px;margin-bottom:18px}
+  .hero h1{font-size:clamp(56px,14vw,200px);line-height:.88;font-weight:900;letter-spacing:-.04em;text-transform:uppercase}
+  .hero h1 em{display:block;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;
+              color:var(--red);text-transform:none;letter-spacing:-.02em;font-size:.55em;margin-top:.1em}
+  .hero p{max-width:460px;margin-top:32px;color:var(--muted);line-height:1.6;font-size:17px}
+  .cta{display:inline-block;margin-top:28px;padding:14px 26px;border:1.5px solid var(--ink);border-radius:999px;
+       font-size:14px;transition:.25s}
+  .cta:hover{background:var(--ink);color:var(--bg)}
+
+  /* PROJETS */
+  .projects{background:#0e0e0f;color:#fff;padding:110px 0 90px;position:relative}
+  .projects h2{font-size:clamp(44px,9vw,120px);font-weight:900;letter-spacing:-.03em;text-transform:uppercase;padding:0 5vw;line-height:.9}
+  .projects h2 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--red);text-transform:none}
+  .stage{height:460px;margin-top:40px;perspective:1400px;position:relative}
+  .ring{position:absolute;inset:0;transform-style:preserve-3d}
+  .card{position:absolute;top:50%;left:50%;width:min(300px,70vw);height:380px;margin:-190px 0 0 calc(min(300px,70vw) / -2);
+        border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;
+        transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;cursor:pointer;
+        border:1px solid rgba(255,255,255,.12);overflow:hidden}
+  .card .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+  .card h3{font-size:30px;line-height:1;letter-spacing:-.02em}
+  .card p{font-size:14px;line-height:1.5;opacity:.85;margin-top:10px}
+  .card .tech{font-size:12px;opacity:.75;margin-top:12px}
+  .c1{background:linear-gradient(160deg,#ff3b2f,#7a0d0d)}
+  .c2{background:linear-gradient(160deg,#2b2b2e,#0a0a0b)}
+  .c3{background:linear-gradient(160deg,#ffb400,#8a4b00);color:#111}
+  .c4{background:linear-gradient(160deg,#2f6bff,#0b1b59)}
+  .controls{display:flex;gap:12px;justify-content:center;margin-top:10px;align-items:center}
+  .controls button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;
+                   color:#fff;font-size:20px;cursor:pointer;transition:.2s}
+  .controls button:hover{background:#fff;color:#000}
+  .info{text-align:center;margin-top:26px;padding:0 5vw}
+  .info a{display:inline-block;margin:8px 8px 0;padding:10px 20px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:13px}
+  .info a:hover{background:#fff;color:#000}
+  .info #pTitle{font-size:20px;font-weight:700}
+
+  /* ABOUT / CONTACT */
+  section.block{padding:120px 5vw}
+  section.block h2{font-size:clamp(36px,7vw,90px);font-weight:900;letter-spacing:-.03em;text-transform:uppercase;line-height:.95}
+  section.block h2 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--red);text-transform:none}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px}
+  .about-grid p{line-height:1.7;color:#333;font-size:17px}
+  .skills{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+  .skills span{padding:10px 18px;border:1.5px solid var(--ink);border-radius:999px;font-size:14px}
+  .contact a.big{display:block;font-size:clamp(28px,6vw,72px);font-weight:900;letter-spacing:-.03em;margin-top:30px;
+                 border-bottom:2px solid var(--ink);padding-bottom:12px;transition:.2s}
+  .contact a.big:hover{color:var(--red);border-color:var(--red)}
+  footer{padding:30px 5vw;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:760px){
+    .about-grid{grid-template-columns:1fr}
+    nav .links{gap:14px}
+    .stage{height:430px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top">REDA.DEV</a>
+  <div class="links">
+    <a href="#projets">Projets</a>
+    <a href="#apropos">À propos</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <small>Portfolio — 2026</small>
+  <h1>Je crée<em>des sites &amp; apps.</em></h1>
+  <p>Étudiant en développement informatique. J'apprends en construisant : chaque projet est une étape de plus.</p>
+  <a class="cta" href="#projets">Voir mes projets ↓</a>
+</header>
+
+<!-- PROJETS -->
+<section class="projects" id="projets">
+  <h2 class="reveal">Projets <em>'26</em></h2>
+
+  <div class="stage">
+    <div class="ring" id="ring">
+      <!-- Pour ajouter un projet : copie une <article class="card"> et change data-* -->
+      <article class="card c1"
+        data-title="Cafe Manager"
+        data-desc="Application Java de gestion de café : produits, commandes et total."
+        data-tech="Java"
+        data-code="https://github.com/reda-dev268/cafe-manager"
+        data-live="">
+        <span class="tag">Java · Console</span>
+        <div><h3>Cafe<br>Manager</h3><p>Mon premier projet Java.</p></div>
+        <span class="tech">Java</span>
+      </article>
+
+      <article class="card c2"
+        data-title="To-Do App"
+        data-desc="Liste de tâches avec sauvegarde dans le navigateur (localStorage)."
+        data-tech="HTML · CSS · JavaScript"
+        data-code="#"
+        data-live="">
+        <span class="tag">Web</span>
+        <div><h3>To-Do<br>App</h3><p>Ajouter, cocher, supprimer.</p></div>
+        <span class="tech">HTML · CSS · JS</span>
+      </article>
+
+      <article class="card c3"
+        data-title="Weather App"
+        data-desc="Météo en temps réel d'une ville grâce à une API publique."
+        data-tech="JavaScript · API REST"
+        data-code="#"
+        data-live="">
+        <span class="tag">Web · API</span>
+        <div><h3>Weather<br>App</h3><p>Recherche d'une ville, température, conditions.</p></div>
+        <span class="tech">JS · API</span>
+      </article>
+
+      <article class="card c4"
+        data-title="Expense Tracker"
+        data-desc="Suivi des dépenses avec total et graphique par catégorie."
+        data-tech="JavaScript · Chart.js"
+        data-code="#"
+        data-live="">
+        <span class="tag">Web · Data</span>
+        <div><h3>Expense<br>Tracker</h3><p>Mes dépenses, en un coup d'œil.</p></div>
+        <span class="tech">JS · Charts</span>
+      </article>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="prev" aria-label="Précédent">←</button>
+    <button id="next" aria-label="Suivant">→</button>
+  </div>
+
+  <div class="info">
+    <div id="pTitle"></div>
+    <p id="pDesc" style="opacity:.75;margin-top:6px"></p>
+    <div id="pLinks"></div>
+  </div>
+</section>
+
+<!-- A PROPOS -->
+<section class="block" id="apropos">
+  <h2 class="reveal">À <em>propos</em></h2>
+  <div class="about-grid reveal">
+    <p>Je suis étudiant en développement informatique. Je construis des projets pour apprendre : du Java en console aux petites applications web. Mon objectif : devenir développeur et réaliser des produits utiles et bien conçus.</p>
+    <div class="skills">
+      <span>Java</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git &amp; GitHub</span><span>SQL</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="block contact" id="contact">
+  <h2 class="reveal">On <em>travaille ensemble ?</em></h2>
+  <a class="big reveal" href="mailto:ton.email@exemple.com">ton.email@exemple.com</a>
+  <a class="big reveal" href="https://github.com/reda-dev268" target="_blank" rel="noopener">GitHub ↗</a>
+  <a class="big reveal" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+</section>
+
+<footer><span>© 2026 Reda</span><span>Fait à la main avec HTML, CSS &amp; JS</span></footer>
+
+<script>
+  // ----- Carrousel 3D -----
+  const cards = [...document.querySelectorAll('.card')];
+  const n = cards.length;
+  let active = 0;
+
+  function layout(){
+    const spacing = Math.min(260, window.innerWidth * 0.55);
+    cards.forEach((c,i)=>{
+      let d = i - active;
+      if(d > n/2) d -= n;
+      if(d < -n/2) d += n;
+      const abs = Math.abs(d);
+      c.style.transform = `translateX(${d*spacing}px) translateZ(${-abs*180}px) rotateY(${-d*32}deg) scale(${abs===0?1:.9})`;
+      c.style.opacity = abs>2 ? 0 : (abs===0 ? 1 : .55);
+      c.style.filter = abs===0 ? 'none' : 'blur(1.5px) brightness(.8)';
+      c.style.zIndex = 10 - abs;
+      c.style.pointerEvents = abs>2 ? 'none' : 'auto';
+    });
+    const c = cards[active].dataset;
+    document.getElementById('pTitle').textContent = c.title;
+    document.getElementById('pDesc').textContent = c.desc + ' — ' + c.tech;
+    let links = '';
+    if(c.code && c.code !== '#') links += `<a href="${c.code}" target="_blank" rel="noopener">Code GitHub ↗</a>`;
+    if(c.live) links += `<a href="${c.live}" target="_blank" rel="noopener">Voir le site ↗</a>`;
+    document.getElementById('pLinks').innerHTML = links;
+  }
+  const go = k => { active = (active + k + n) % n; layout(); };
+  document.getElementById('next').onclick = () => go(1);
+  document.getElementById('prev').onclick = () => go(-1);
+  cards.forEach((c,i)=> c.addEventListener('click', ()=>{ active = i; layout(); }));
+  addEventListener('keydown', e => { if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1); });
+  addEventListener('resize', layout);
+
+  // swipe mobile
+  let sx = null;
+  const stage = document.querySelector('.stage');
+  stage.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+  stage.addEventListener('touchend', e => {
+    if(sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if(Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    sx = null;
+  });
+  layout();
+
+  // ----- Apparition au scroll -----
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); }), {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
